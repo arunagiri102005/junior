@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Special For You</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: cursive;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      color: #333;
+      padding-top: 100px;
+    }
+
+    #text, #text2, #finalText {
+      font-size: 20px;
+      width: 80%;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    audio {
+      margin: 30px 0;
+    }
+
+    .spacer {
+      height: 500px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>💖 For You 💖</h1>
+
+  <!-- First Message -->
+  <p id="text"></p>
+
+  <!-- Audio -->
+  <audio controls>
+    <source src="audio.mpeg" type="audio/mpeg">
+  </audio>
+
+  <!-- Second Message -->
+  <p id="text2"></p>
+
+  <!-- Scroll space -->
+  <div class="spacer"></div>
+
+  <!-- Final Message -->
+  <p id="finalText"></p>
+
+  <script>
+    let msg1 = "Hey... unakaga dhaan indha message ❤️ Unna enaku romba pudikkum pa...";
+    
+    let msg2 = "Indha song  unakaga nana ezhuthuna nana paadanum ninacha but enoda voice unna vitta yaaru kepa neeya sollu seri ok keela unakita sollanum ninachathu oru msg ah iruku please ignore pannama padichirupa...";
+    let msg3 = "first once again Happy Birthday junior unoda intha birthday unoda life la maraka mudiyatha maari irukanum ninachapa ai project sonna but ennala atha ready panna mudila then ennala oru permanent person ah kuda iruka mdila unna romba hurt pannitapa yellathukum sorry unoda love romba unique pa enaku tha kuduthu vekkala na athuku worth illa pola nee gem illapa athukum mela miss pannita ippa vara regret pandra na promise namba love piriyum ninaikala pa yosikurathu kula enna ennamo nadanthuruchi na maaritapa atha epdi prove pannanum therila innum 3 month la clg vittu poiduva apro unna paakava mudiyathu ninaikurapa kastam ah iruku nee venum sollitu niraya muttal thanam pannapa aana athu unna innum hurt panniruchi aana yellama ne venum mattum tha pa panna anyway happy iru safe ah iru yaarayum namba koodathu seriya odambu paathuko nalla sapudanum then vera enna sollurathu therilapa unaku onnuna nee kooputa na epama varuva enoda papu kaga  nov 10 panna challenge la nee jeichitala na challenge panna yaaru kittayum out aaga maata expect u because epama enoda ramya jeipa la ippayum jeichita ava sonna maariya senjita intha msg unkita epa annupuva therilapa bayam ah iruku nalaiku vera birthday la aana itha unkita tharapa unaku ethachi yen kitta sollanum na yosikama oru call illa msg pannupa ok i love u as always my junior❤️ and i really miss you junior🫂 ";
+
+    let i = 0, j = 0, k = 0;
+
+    function typeFirst() {
+      if (i < msg1.length) {
+        document.getElementById("text").innerHTML += msg1.charAt(i);
+        i++;
+        setTimeout(typeFirst, 50);
+      } else {
+        setTimeout(typeSecond, 800);
+      }
+    }
+
+    function typeSecond() {
+      if (j < msg2.length) {
+        document.getElementById("text2").innerHTML += msg2.charAt(j);
+        j++;
+        setTimeout(typeSecond, 50);
+      } else {
+        enableScroll();
+      }
+    }
+
+    function enableScroll() {
+      window.addEventListener("scroll", function() {
+        let scrollPos = window.scrollY + window.innerHeight;
+        let pageHeight = document.body.offsetHeight;
+
+        if (scrollPos >= pageHeight - 50) {
+          typeFinal();
+        }
+      });
+    }
+
+    function typeFinal() {
+      if (k < msg3.length) {
+        document.getElementById("finalText").innerHTML += msg3.charAt(k);
+        k++;
+        setTimeout(typeFinal, 50);
+      }
+    }
+
+    typeFirst();
+  </script>
+
+</body>
+</html>
